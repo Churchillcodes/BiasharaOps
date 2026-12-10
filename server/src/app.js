@@ -7,7 +7,9 @@ import { env } from './config/env.js';
 import { getDbStatus } from './config/db.js';
 import { ApiError } from './utils/ApiError.js';
 import { sendSuccess } from './utils/response.js';
+import { csrfGuard } from './middleware/csrfGuard.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import authRoutes from './modules/auth/auth.routes.js';
 
 export function createApp() {
   const app = express();
@@ -26,6 +28,7 @@ export function createApp() {
 
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
+  app.use('/api/v1', csrfGuard);
 
   app.get('/api/v1/health', (_req, res) => {
     return sendSuccess(res, {
@@ -34,6 +37,8 @@ export function createApp() {
       database: getDbStatus(),
     });
   });
+
+  app.use('/api/v1/auth', authRoutes);
 
   app.use('/api/v1', (_req, _res, next) => {
     next(new ApiError(404, 'NOT_FOUND', 'Endpoint not found'));

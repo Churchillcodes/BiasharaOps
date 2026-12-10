@@ -19,7 +19,8 @@
 | Staff defaults | Conservative permission map: customers, products:view, inventory:view, inquiries, sales, limited dashboard (`dashboard:view` without `dashboard:financials`) | `server/src/constants/permissions.js` |
 
 ## 3. Dependency Justifications
-- All initial dependencies strictly match the approved list in Agent Build Instructions §2.
+- All runtime and client dependencies strictly match the approved list in Agent Build Instructions §2.
+- `mongodb-memory-server` (`devDependency` in `server/`): Added with owner approval so `vitest` + `supertest` can run real replica-set integration and transaction tests when `MONGODB_URI_TEST` in `server/.env` is still a placeholder. When `MONGODB_URI_TEST` is set to a real Atlas URI, `tests/setup.js` connects directly to `MONGODB_URI_TEST`.
 
 ## 4. Possible Future Work (Out of Scope for V1)
 - Subscriptions/billing and payment gateway integration
