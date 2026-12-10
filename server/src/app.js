@@ -16,6 +16,8 @@ import customersRoutes from './modules/customers/customers.routes.js';
 import categoriesRoutes from './modules/products/categories.routes.js';
 import productsRoutes from './modules/products/products.routes.js';
 import inventoryRoutes from './modules/inventory/inventory.routes.js';
+import inquiriesRoutes from './modules/inquiries/inquiries.routes.js';
+import salesRoutes from './modules/sales/sales.routes.js';
 
 export function createApp() {
   const app = express();
@@ -51,6 +53,8 @@ export function createApp() {
   app.use('/api/v1/categories', categoriesRoutes);
   app.use('/api/v1/products', productsRoutes);
   app.use('/api/v1/inventory', inventoryRoutes);
+  app.use('/api/v1/inquiries', inquiriesRoutes);
+  app.use('/api/v1/sales', salesRoutes);
 
   app.use('/api/v1', (_req, _res, next) => {
     next(new ApiError(404, 'NOT_FOUND', 'Endpoint not found'));

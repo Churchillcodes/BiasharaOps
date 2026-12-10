@@ -15,6 +15,10 @@ import CustomersPage from '../pages/business/CustomersPage.jsx';
 import CustomerDetailPage from '../pages/business/CustomerDetailPage.jsx';
 import ProductsPage from '../pages/business/ProductsPage.jsx';
 import InventoryPage from '../pages/business/InventoryPage.jsx';
+import InquiriesPage from '../pages/business/InquiriesPage.jsx';
+import SalesPage from '../pages/business/SalesPage.jsx';
+import SaleFormPage from '../pages/business/SaleFormPage.jsx';
+import SaleDetailPage from '../pages/business/SaleDetailPage.jsx';
 import StaffPage from '../pages/business/StaffPage.jsx';
 import NotFoundPage from '../pages/shared/NotFoundPage.jsx';
 
@@ -63,6 +67,15 @@ export default function AppRoutes() {
             </Route>
             <Route element={<RoleRoute permission={PERMISSIONS.INVENTORY_VIEW} />}>
               <Route path="inventory" element={<InventoryPage />} />
+            </Route>
+            <Route element={<RoleRoute permission={PERMISSIONS.INQUIRIES_MANAGE} />}>
+              <Route path="inquiries" element={<InquiriesPage />} />
+            </Route>
+            <Route element={<RoleRoute permission={PERMISSIONS.SALES_MANAGE} />}>
+              <Route path="sales" element={<SalesPage />} />
+              <Route path="sales/new" element={<SaleFormPage />} />
+              <Route path="sales/:id" element={<SaleDetailPage />} />
+              <Route path="sales/:id/edit" element={<SaleFormPage />} />
             </Route>
             <Route element={<RoleRoute permission={PERMISSIONS.USERS_MANAGE} />}>
               <Route path="staff" element={<StaffPage />} />

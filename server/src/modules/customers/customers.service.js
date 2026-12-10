@@ -1,4 +1,6 @@
 import { Customer } from '../../models/Customer.js';
+import { Inquiry } from '../../models/Inquiry.js';
+import { Sale } from '../../models/Sale.js';
 import { createTenantService } from '../../services/tenantService.js';
 import { buildSearchFilter } from '../../utils/pagination.js';
 
@@ -27,9 +29,21 @@ export async function updateCustomer(businessId, id, data) {
 
 export async function getCustomerActivity(businessId, id) {
   const customer = await customerRepo.getById(businessId, id);
+  const [inquiries, sales] = await Promise.all([
+    Inquiry.find({ businessId, customerId: id })
+      .sort({ createdAt: -1 })
+      .limit(25)
+      .populate({ path: 'productId', select: 'name' })
+      .lean(),
+    Sale.find({ businessId, customerId: id })
+      .sort({ createdAt: -1 })
+      .limit(25)
+      .lean(),
+  ]);
+
   return {
     customer,
-    inquiries: [],
-    sales: [],
+    inquiries,
+    sales,
   };
 }
