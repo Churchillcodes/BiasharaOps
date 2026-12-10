@@ -7,4 +7,4 @@
 - [x] **Phase 4: The connected workflow** — Inquiries, inquiry conversion, sales, atomic completion, pages, tests (`TC-07` to `TC-09` + double completion), demo walkthrough
 - [x] **Phase 5: Dashboard and full seed** — Permission-shaped dashboard endpoint & page, full three-business seed, test (`TC-10`), demo walkthrough on seeded data
 - [x] **Phase 6: Tier B** — Sales & inventory reports, audit log viewer, business settings page, UI polish
-- [ ] **Phase 8: Hardening and docs** — `README.md`, `DECISIONS.md`, `docs/TEST_RESULTS.md`, final §13 self-audit
+- [x] **Phase 8: Hardening and docs** — `README.md`, `DECISIONS.md`, `docs/TEST_RESULTS.md`, final §13 self-audit
