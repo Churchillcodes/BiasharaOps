@@ -12,6 +12,10 @@ import { errorHandler } from './middleware/errorHandler.js';
 import authRoutes from './modules/auth/auth.routes.js';
 import platformRoutes from './modules/platform/platform.routes.js';
 import usersRoutes from './modules/users/users.routes.js';
+import customersRoutes from './modules/customers/customers.routes.js';
+import categoriesRoutes from './modules/products/categories.routes.js';
+import productsRoutes from './modules/products/products.routes.js';
+import inventoryRoutes from './modules/inventory/inventory.routes.js';
 
 export function createApp() {
   const app = express();
@@ -43,6 +47,10 @@ export function createApp() {
   app.use('/api/v1/auth', authRoutes);
   app.use('/api/v1/platform', platformRoutes);
   app.use('/api/v1/users', usersRoutes);
+  app.use('/api/v1/customers', customersRoutes);
+  app.use('/api/v1/categories', categoriesRoutes);
+  app.use('/api/v1/products', productsRoutes);
+  app.use('/api/v1/inventory', inventoryRoutes);
 
   app.use('/api/v1', (_req, _res, next) => {
     next(new ApiError(404, 'NOT_FOUND', 'Endpoint not found'));

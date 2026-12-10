@@ -11,6 +11,10 @@ import PlatformDashboardPage from '../pages/platform/PlatformDashboardPage.jsx';
 import BusinessesPage from '../pages/platform/BusinessesPage.jsx';
 import BusinessDetailPage from '../pages/platform/BusinessDetailPage.jsx';
 import DashboardPage from '../pages/business/DashboardPage.jsx';
+import CustomersPage from '../pages/business/CustomersPage.jsx';
+import CustomerDetailPage from '../pages/business/CustomerDetailPage.jsx';
+import ProductsPage from '../pages/business/ProductsPage.jsx';
+import InventoryPage from '../pages/business/InventoryPage.jsx';
 import StaffPage from '../pages/business/StaffPage.jsx';
 import NotFoundPage from '../pages/shared/NotFoundPage.jsx';
 
@@ -33,7 +37,11 @@ export default function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
 
       <Route element={<ProtectedRoute />}>
-        <Route element={<RoleRoute accountType={ACCOUNT_TYPES.PLATFORM} permission={PERMISSIONS.PLATFORM_MANAGE} />}>
+        <Route
+          element={
+            <RoleRoute accountType={ACCOUNT_TYPES.PLATFORM} permission={PERMISSIONS.PLATFORM_MANAGE} />
+          }
+        >
           <Route path="/platform" element={<PlatformLayout />}>
             <Route index element={<PlatformDashboardPage />} />
             <Route path="businesses" element={<BusinessesPage />} />
@@ -45,6 +53,16 @@ export default function AppRoutes() {
           <Route path="/app" element={<BusinessLayout />}>
             <Route element={<RoleRoute permission={PERMISSIONS.DASHBOARD_VIEW} />}>
               <Route index element={<DashboardPage />} />
+            </Route>
+            <Route element={<RoleRoute permission={PERMISSIONS.CUSTOMERS_MANAGE} />}>
+              <Route path="customers" element={<CustomersPage />} />
+              <Route path="customers/:id" element={<CustomerDetailPage />} />
+            </Route>
+            <Route element={<RoleRoute permission={PERMISSIONS.PRODUCTS_MANAGE} />}>
+              <Route path="products" element={<ProductsPage />} />
+            </Route>
+            <Route element={<RoleRoute permission={PERMISSIONS.INVENTORY_VIEW} />}>
+              <Route path="inventory" element={<InventoryPage />} />
             </Route>
             <Route element={<RoleRoute permission={PERMISSIONS.USERS_MANAGE} />}>
               <Route path="staff" element={<StaffPage />} />
