@@ -7,6 +7,7 @@ import {
   businessIdParamsSchema,
   createBusinessSchema,
   createInitialAdminSchema,
+  listAuditLogsSchema,
   listBusinessesSchema,
   updateBusinessSchema,
   updateBusinessStatusSchema,
@@ -18,6 +19,7 @@ const router = Router();
 router.use(authenticate, authorize(PERMISSIONS.PLATFORM_MANAGE));
 
 router.get('/summary', platformController.getSummary);
+router.get('/audit-logs', validate(listAuditLogsSchema), platformController.listAuditLogs);
 router.get('/businesses', validate(listBusinessesSchema), platformController.listBusinesses);
 router.post('/businesses', validate(createBusinessSchema), platformController.createBusiness);
 router.get('/businesses/:id', validate(businessIdParamsSchema), platformController.getBusinessById);

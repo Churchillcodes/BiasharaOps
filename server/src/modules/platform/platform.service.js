@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { Business } from '../../models/Business.js';
 import { User } from '../../models/User.js';
+import { AuditLog } from '../../models/AuditLog.js';
 import { ACCOUNT_TYPES, ROLES } from '../../constants/roles.js';
 import { BUSINESS_STATUSES } from '../../constants/statuses.js';
 import { ERROR_CODES } from '../../constants/errorCodes.js';
@@ -190,4 +191,25 @@ export async function getSummary() {
   }
 
   return { counts, recentBusinesses };
+}
+
+export async function listAuditLogs(query) {
+  const { page, limit, skip } = parsePagination(query);
+  const filter = {
+    ...(query.businessId ? { businessId: query.businessId } : {}),
+    ...(query.action ? { action: query.action } : {}),
+  };
+
+  const [items, total] = await Promise.all([
+    AuditLog.find(filter)
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .populate({ path: 'actorId', select: 'fullName email' })
+      .populate({ path: 'businessId', select: 'name' })
+      .lean(),
+    AuditLog.countDocuments(filter),
+  ]);
+
+  return { items, meta: buildMeta(page, limit, total) };
 }

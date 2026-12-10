@@ -46,3 +46,8 @@ export const getSummary = asyncHandler(async (_req, res) => {
   const summary = await platformService.getSummary();
   return sendSuccess(res, summary);
 });
+
+export const listAuditLogs = asyncHandler(async (req, res) => {
+  const { items, meta } = await platformService.listAuditLogs(req.query);
+  return sendList(res, items, meta);
+});

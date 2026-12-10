@@ -61,3 +61,12 @@ export const createInitialAdminSchema = {
     password: z.string().min(8, 'Password must be at least 8 characters').max(200),
   }),
 };
+
+export const listAuditLogsSchema = {
+  query: z.object({
+    businessId: objectIdSchema.optional(),
+    action: z.string().trim().max(80).optional(),
+    page: z.coerce.number().int().min(1).optional(),
+    limit: z.coerce.number().int().min(1).max(100).optional(),
+  }),
+};

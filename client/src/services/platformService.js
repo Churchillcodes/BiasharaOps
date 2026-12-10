@@ -8,4 +8,5 @@ export const platformService = {
   updateBusiness: (id, data) => api.patch(`/platform/businesses/${id}`, data),
   updateStatus: (id, status) => api.patch(`/platform/businesses/${id}/status`, { status }),
   createInitialAdmin: (id, data) => api.post(`/platform/businesses/${id}/admin`, data),
+  listAuditLogs: (params) => api.get('/platform/audit-logs', { params }),
 };
