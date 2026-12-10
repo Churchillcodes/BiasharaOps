@@ -1,0 +1,29 @@
+export function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function parsePagination(query = {}) {
+  const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
+  const rawLimit = Number.parseInt(query.limit, 10) || 20;
+  const limit = Math.min(100, Math.max(1, rawLimit));
+  const skip = (page - 1) * limit;
+  return { page, limit, skip };
+}
+
+export function buildMeta(page, limit, total) {
+  return {
+    page,
+    limit,
+    total,
+    totalPages: Math.max(1, Math.ceil(total / limit)),
+  };
+}
+
+export function buildSearchFilter(search, fields = []) {
+  const trimmed = typeof search === 'string' ? search.trim() : '';
+  if (!trimmed || fields.length === 0) return {};
+  const regex = new RegExp(escapeRegex(trimmed), 'i');
+  return {
+    $or: fields.map((field) => ({ [field]: regex })),
+  };
+}
