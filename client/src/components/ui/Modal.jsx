@@ -3,6 +3,11 @@ import { X } from 'lucide-react';
 
 export default function Modal({ open, onClose, title, children, maxWidth = 'max-w-lg' }) {
   const panelRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -10,7 +15,7 @@ export default function Modal({ open, onClose, title, children, maxWidth = 'max-
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        onClose?.();
+        onCloseRef.current?.();
       }
     };
 
@@ -23,7 +28,7 @@ export default function Modal({ open, onClose, title, children, maxWidth = 'max-
         prevFocused.focus();
       }
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
